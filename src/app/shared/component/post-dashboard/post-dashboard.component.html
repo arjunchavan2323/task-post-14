@@ -1,0 +1,8 @@
+<div class="row ">
+    <div class="col-md-8 offset-md-2">
+        <app-post-form (updatepost)="onupdatebtn($event)" [getpostedit]="posteditobj" (addpost)="onaddpost($event)"></app-post-form>
+    </div>
+    <div class="col-sm-12">
+        <app-post-card (emitedit)="oneditbtn($event)" (emitremovepost)="ondelete($event)" [posts]="postArr"></app-post-card>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="row mt-2" *ngIf="posts.length >0; else nopost">
+    <div class="col-md-4 mb-2" *ngFor="let post of posts; TrackBy : trackpost">
+        <mat-card class="h-100">
+                <mat-card-title>
+                    {{post.title}}
+                </mat-card-title>
+                <mat-card-subtitle>
+                    {{post.userId}}
+                </mat-card-subtitle>
+                <mat-card-content>
+                    {{post.body}}
+                </mat-card-content>
+                <mat-card-actions>
+                    <p class="d-flex justify-content-between">
+                        <button mat-raised-button color="primary" (click)="oneditbtn(post)">Edit</button>
+                        <button mat-raised-button color="accent" (click)="ondeletebtn(post.id)">Delete</button>
+                    </p>
+                </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+
+
+<ng-template #nopost>
+    <p class="alert alert-info">
+        Plz enter valid Post Item !!!
+    </p>
+</ng-template>
